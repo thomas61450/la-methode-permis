@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ton Permis Récupéré en 60 Jours — La Méthode</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #0a0a0a;
+    --blanc: #f5f0e8;
+    --jaune: #d4b84a;
+    --jaune-clair: #f0d875;
+    --gris: #1c1c1c;
+    --gris-mid: #2e2e2e;
+    --texte-doux: #a8a090;
+    --vert: #4a8c5c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: var(--blanc);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,184,74,0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--jaune);
+    letter-spacing: 2px;
+  }
+  .nav-cta {
+    background: var(--jaune);
+    color: var(--noir);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--jaune-clair); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(212,184,74,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-bg-text {
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(180px, 22vw, 320px);
+    color: rgba(212,184,74,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .hero-content { max-width: 700px; position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(212,184,74,0.12);
+    border: 1px solid rgba(212,184,74,0.35);
+    color: var(--jaune);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: var(--blanc);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero h1 span { color: var(--jaune); }
+  .hero-sub {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--texte-doux);
+    line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-sub strong { color: var(--blanc); font-weight: 500; }
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .btn-primary {
+    background: var(--jaune);
+    color: var(--noir);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 16px 36px;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,184,74,0.3); }
+  .hero-proof {
+    font-size: 0.85rem;
+    color: var(--texte-doux);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-proof::before {
+    content: '✓';
+    color: var(--vert);
+    font-weight: 700;
+  }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    border-top: 1px solid rgba(212,184,74,0.15);
+    border-bottom: 1px solid rgba(212,184,74,0.15);
+    background: var(--gris);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+  .stat {
+    padding: 36px 40px;
+    text-align: center;
+    border-right: 1px solid rgba(212,184,74,0.1);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--jaune);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--texte-doux);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 6px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--jaune);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--texte-doux);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 56px;
+  }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--gris); }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(212,184,74,0.08);
+    border: 1px solid rgba(212,184,74,0.08);
+  }
+  .problem-card {
+    background: var(--gris);
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+  .problem-card:hover { background: #232323; }
+  .problem-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .problem-card h3 {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--blanc);
+  }
+  .problem-card p { font-size: 0.9rem; color: var(--texte-doux); line-height: 1.6; }
+
+  /* ── WHAT'S INSIDE ── */
+  .contents { background: var(--noir); }
+  .contents-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .chapter-list { display: flex; flex-direction: column; gap: 0; }
+  .chapter {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .chapter:hover .chapter-title { color: var(--jaune); }
+  .chapter-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: rgba(212,184,74,0.25);
+    width: 36px;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .chapter-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--blanc);
+    margin-bottom: 4px;
+    transition: color 0.2s;
+  }
+  .chapter-desc { font-size: 0.85rem; color: var(--texte-doux); line-height: 1.5; }
+
+  .side-card {
+    background: var(--gris);
+    border: 1px solid rgba(212,184,74,0.15);
+    padding: 36px;
+    position: sticky;
+    top: 100px;
+  }
+  .side-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--jaune);
+    margin-bottom: 8px;
+  }
+  .side-card p { font-size: 0.9rem; color: var(--texte-doux); line-height: 1.6; margin-bottom: 24px; }
+  .side-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .side-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.88rem; color: var(--blanc);
+  }
+  .side-item::before {
+    content: '→';
+    color: var(--jaune);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* ── PROFILES ── */
+  .profiles { background: var(--gris); }
+  .profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: rgba(212,184,74,0.06);
+  }
+  .profile-card {
+    background: var(--gris);
+    padding: 36px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+  .profile-card:hover { background: #272727; }
+  .profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--jaune);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .profile-card:hover::before { transform: scaleX(1); }
+  .profile-badge {
+    display: inline-block;
+    background: rgba(212,184,74,0.12);
+    color: var(--jaune);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-bottom: 18px;
+  }
+  .profile-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .profile-card p { font-size: 0.88rem; color: var(--texte-doux); line-height: 1.6; margin-bottom: 20px; }
+  .profile-includes { list-style: none; }
+  .profile-includes li {
+    font-size: 0.82rem;
+    color: #888;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .profile-includes li::before { content: '✓'; color: var(--vert); font-size: 0.8rem; }
+  .profile-cost {
+    margin-top: 18px;
+    font-size: 0.82rem;
+    color: var(--texte-doux);
+  }
+  .profile-cost strong { color: var(--blanc); }
+
+  /* ── TIMELINE ── */
+  .timeline { background: var(--noir); }
+  .timeline-wrapper { display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+  .timeline-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--jaune);
+    padding-top: 2px;
+  }
+  .timeline-content h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  .timeline-content p { font-size: 0.85rem; color: var(--texte-doux); line-height: 1.5; }
+
+  /* ── OFFER ── */
+  .offer { background: var(--gris); }
+  .offer-box {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--noir);
+    border: 1px solid rgba(212,184,74,0.25);
+    padding: 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .offer-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--jaune), transparent);
+  }
+  .offer-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--jaune);
+    display: block;
+    margin-bottom: 16px;
+  }
+  .offer-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .offer-desc {
+    font-size: 0.95rem;
+    color: var(--texte-doux);
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+  .offer-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    text-align: left;
+    margin-bottom: 40px;
+  }
+  .offer-item {
+    background: var(--gris);
+    padding: 14px 16px;
+    font-size: 0.83rem;
+    color: var(--blanc);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .offer-item::before { content: '→'; color: var(--jaune); flex-shrink: 0; }
+  .price-block { margin-bottom: 28px; }
+  .price-old {
+    font-size: 1rem;
+    color: #555;
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+  .price-new {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    color: var(--jaune);
+    line-height: 1;
+  }
+  .price-note { font-size: 0.8rem; color: var(--texte-doux); margin-top: 4px; }
+  .btn-offer {
+    display: block;
+    width: 100%;
+    background: var(--jaune);
+    color: var(--noir);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 18px;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    margin-bottom: 16px;
+  }
+  .btn-offer:hover { background: var(--jaune-clair); transform: translateY(-2px); box-shadow: 0 10px 40px rgba(212,184,74,0.25); }
+  .offer-guarantee {
+    font-size: 0.8rem;
+    color: #555;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* ── FAQ ── */
+  .faq { background: var(--noir); }
+  .faq-list { max-width: 680px; }
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 0;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.97rem;
+    color: var(--blanc);
+    transition: color 0.2s;
+    gap: 16px;
+  }
+  .faq-q:hover { color: var(--jaune); }
+  .faq-icon {
+    width: 20px; height: 20px;
+    border: 1px solid rgba(212,184,74,0.4);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    color: var(--jaune);
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 0.9rem;
+    color: var(--texte-doux);
+    line-height: 1.7;
+    padding-bottom: 0;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gris);
+    padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(212,184,74,0.1);
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--jaune);
+    letter-spacing: 2px;
+  }
+  .footer-note { font-size: 0.8rem; color: #444; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero, section { padding-left: 20px; padding-right: 20px; }
+    .stats-band { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(212,184,74,0.1); }
+    .contents-layout { grid-template-columns: 1fr; }
+    .side-card { position: static; }
+    .offer-box { padding: 32px 20px; }
+    .offer-items { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">La Méthode Permis</div>
+  <a href="#offre" class="nav-cta">Obtenir le guide →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">60J</div>
+  <div class="hero-content">
+    <div class="hero-tag">Guide Officiel · Méthode Complète</div>
+    <h1>Ton Permis<br><span>Récupéré</span><br>en 60 Jours</h1>
+    <p class="hero-sub">
+      Tes démarches bouclées en <strong>24h</strong>. Toutes les étapes, tous les documents, tous les plannings — pour récupérer ton permis suspendu <strong>sans stress et sans perte de temps.</strong>
+    </p>
+    <div class="hero-actions">
+      <a href="#offre" class="btn-primary">Je veux mon permis →</a>
+      <span class="hero-proof">Téléchargement immédiat · PDF complet</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat reveal">
+    <span class="stat-num">60</span>
+    <div class="stat-label">Jours maximum pour tout régler</div>
+  </div>
+  <div class="stat reveal">
+    <span class="stat-num">8</span>
+    <div class="stat-label">Chapitres étape par étape</div>
+  </div>
+  <div class="stat reveal">
+    <span class="stat-num">3</span>
+    <div class="stat-label">Profils couverts, 0 cas oublié</div>
+  </div>
+</div>
+
+<!-- PROBLÈME -->
+<section class="problem">
+  <span class="section-tag reveal">Le problème</span>
+  <h2 class="section-title reveal">Récupérer son permis,<br>c'est un vrai labyrinthe.</h2>
+  <p class="section-sub reveal">ANTS, médecins agréés, psychotechniques, commission médicale... Une seule erreur et tu repars à zéro. Ce guide t'évite tout ça.</p>
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <div class="problem-icon">🌀</div>
+      <h3>Des démarches introuvables</h3>
+      <p>Les informations officielles sont dispersées, contradictoires, et rarement à jour. Impossible de savoir par où commencer.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">📋</div>
+      <h3>Des documents périmés</h3>
+      <p>Les analyses médicales sont valides 15 jours, les tests psycho 6 mois. Une date manquée = RDV repoussé = suspension prolongée.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">💸</div>
+      <h3>Des frais imprévus</h3>
+      <p>Sans préparation, tu découvres les coûts au dernier moment. Ce guide te donne les estimations précises pour chaque profil.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">⏳</div>
+      <h3>Du temps perdu inutilement</h3>
+      <p>Sans méthode, chaque rendez-vous manqué décale tout. Avec un planning clair, tu récupères ton permis le jour J — pas avant, pas après.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENU DU GUIDE -->
+<section class="contents">
+  <div class="contents-layout">
+    <div>
+      <span class="section-tag reveal">Ce que tu reçois</span>
+      <h2 class="section-title reveal">Un guide complet,<br>pas un résumé.</h2>
+      <p class="section-sub reveal">8 chapitres structurés pour t'accompagner de la rétention jusqu'au retour au volant.</p>
+      <div class="chapter-list">
+        <div class="chapter reveal">
+          <div class="chapter-num">01</div>
+          <div>
+            <div class="chapter-title">Le Lexique de Survie</div>
+            <div class="chapter-desc">Chronologie post-infraction, rétention, suspension administrative vs judiciaire — comprendre sa situation en 2 minutes.</div>
+          </div>
+        </div>
+        <div class="chapter reveal">
+          <div class="chapter-num">02</div>
+          <div>
+            <div class="chapter-title">Le Tableau de Bord</div>
+            <div class="chapter-desc">Identifie ton profil parmi les 3 démarches possibles et suis uniquement les étapes qui te concernent.</div>
+          </div>
+        </div>
+        <div class="chapter reveal">
+          <div class="chapter-num">03</div>
+          <div>
+            <div class="chapter-title">Plannings J1 à J60</div>
+            <div class="chapter-desc">Un calendrier précis par profil pour être prêt(e) le jour exact de la fin de ta suspension.</div>
+          </div>
+        </div>
+        <div class="chapter reveal">
+          <div class="chapter-num">04</div>
+          <div>
+            <div class="chapter-title">Le Budget Complet</div>
+            <div class="chapter-desc">Estimation détaillée des coûts pour chaque cas : médecin, psychotechniques, commission médicale, analyses.</div>
+          </div>
+        </div>
+        <div class="chapter reveal">
+          <div class="chapter-num">05</div>
+          <div>
+            <div class="chapter-title">Les Checklists</div>
+            <div class="chapter-desc">Documents requis pour chaque rendez-vous, chaque démarche, chaque contrôle routier. Rien n'est oublié.</div>
+          </div>
+        </div>
+        <div class="chapter reveal">
+          <div class="chapter-num">06</div>
+          <div>
+            <div class="chapter-title">Tutos ANTS Pas à Pas</div>
+            <div class="chapter-desc">Créer son compte, faire sa demande de permis, télécharger son ADCS — expliqué étape par étape en images.</div>
+          </div>
+        </div>
+        <div class="chapter reveal">
+          <div class="chapter-num">07</div>
+          <div>
+            <div class="chapter-title">Documents Fournis</div>
+            <div class="chapter-desc">CERFA 14880*03, ordonnance médicale, questionnaire psychotechnique — inclus et prêts à imprimer.</div>
+          </div>
+        </div>
+        <div class="chapter reveal">
+          <div class="chapter-num">08</div>
+          <div>
+            <div class="chapter-title">Guide Spécial EAD</div>
+            <div class="chapter-desc">Démarche complète pour l'installation d'un éthylotest anti-démarrage si requis par le préfet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="side-card reveal">
+      <div class="side-card-title">Ce guide t'évite de recommencer.</div>
+      <p>Une erreur sur les délais de validité ou un document manqué, et c'est un nouveau rendez-vous à attendre — parfois plusieurs semaines. Ce guide anticipe tout.</p>
+      <div class="side-items">
+        <div class="side-item">Tous les documents classés par rendez-vous</div>
+        <div class="side-item">Alertes sur les validités à respecter</div>
+        <div class="side-item">Attestation ANTS pour conduire légalement pendant l'attente</div>
+        <div class="side-item">Applicable dès aujourd'hui, quel que soit le stade de ta suspension</div>
+        <div class="side-item">Compatible avec toutes les préfectures de France</div>
+      </div>
+      <a href="#offre" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">Accéder au guide →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILS -->
+<section class="profiles">
+  <span class="section-tag reveal">Ton profil</span>
+  <h2 class="section-title reveal">3 situations, 3 démarches.<br>La tienne est couverte.</h2>
+  <p class="section-sub reveal">Le guide s'adapte à ta situation exacte — durée de suspension, antécédents, type d'infraction.</p>
+  <div class="profiles-grid">
+    <div class="profile-card reveal">
+      <div class="profile-badge">Démarche 1</div>
+      <h3>Suspension<br>moins de 6 mois</h3>
+      <p>Sans antécédent lié à l'alcool ou aux stupéfiants. La voie la plus rapide et la moins coûteuse.</p>
+      <ul class="profile-includes">
+        <li>Médecin agréé uniquement</li>
+        <li>Pas de tests psychotechniques</li>
+        <li>Démarche 100% en ligne (ANTS)</li>
+        <li>Permis reçu en 2–3 semaines</li>
+      </ul>
+      <div class="profile-cost">Budget estimé : <strong>45 € à 50 €</strong></div>
+    </div>
+    <div class="profile-card reveal">
+      <div class="profile-badge">Démarche 2</div>
+      <h3>Suspension<br>6 mois ou plus</h3>
+      <p>Sans antécédent alcool/stup. Tests psychotechniques obligatoires en centre agréé.</p>
+      <ul class="profile-includes">
+        <li>Tests psychotechniques (valables 6 mois)</li>
+        <li>Médecin agréé avec résultats</li>
+        <li>Planning coordonné J1 → J60</li>
+        <li>Documents fournis dans le pack</li>
+      </ul>
+      <div class="profile-cost">Budget estimé : <strong>110 € à 165 €</strong></div>
+    </div>
+    <div class="profile-card reveal">
+      <div class="profile-badge">Démarche 3</div>
+      <h3>Infraction alcool<br>ou stupéfiants</h3>
+      <p>Quelle que soit la durée. La démarche la plus complexe, entièrement couverte dans le guide.</p>
+      <ul class="profile-includes">
+        <li>Tests psychotechniques</li>
+        <li>Analyses médicales (valables 15 jours)</li>
+        <li>Commission médicale préfecture</li>
+        <li>Guide EAD inclus si nécessaire</li>
+      </ul>
+      <div class="profile-cost">Budget estimé : <strong>150 € à 260 €</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE SIMPLIFIÉE -->
+<section class="timeline">
+  <span class="section-tag reveal">Comment ça se passe</span>
+  <h2 class="section-title reveal">De la suspension<br>au volant en 60 jours.</h2>
+  <p class="section-sub reveal">Un exemple de planning pour la Démarche 1 — chaque profil a le sien dans le guide.</p>
+  <div class="timeline-wrapper">
+    <div class="timeline-item reveal">
+      <div class="timeline-day">Jour 1</div>
+      <div class="timeline-content">
+        <h4>Création du compte ANTS + prise de RDV</h4>
+        <p>Ouverture de la demande en ligne, mise en attente du dossier, impression des documents du pack.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-day">Jour 14</div>
+      <div class="timeline-content">
+        <h4>Visite chez le médecin agréé</h4>
+        <p>Récupération du CERFA 14880*03 avec avis favorable.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-day">Jour 15</div>
+      <div class="timeline-content">
+        <h4>Envoi du dossier complet sur ANTS</h4>
+        <p>Avis médical + documents de suspension → dossier soumis.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-day">Jour 35</div>
+      <div class="timeline-content">
+        <h4>Dossier validé · Téléchargement de l'attestation</h4>
+        <p>L'attestation ANTS te permet de conduire légalement pendant 4 mois en attendant ta carte.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-day">Jour 55</div>
+      <div class="timeline-content">
+        <h4>🎉 Réception de ta carte permis</h4>
+        <p>Fin de suspension · Retour au volant en toute légalité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFRE -->
+<section class="offer" id="offre">
+  <div class="offer-box reveal">
+    <span class="offer-label">Accès immédiat</span>
+    <h2 class="offer-title">Le Guide Complet<br>— Tout Inclus</h2>
+    <p class="offer-desc">Un seul paiement, un accès immédiat au PDF complet. Commence tes démarches aujourd'hui.</p>
+    <div class="offer-items">
+      <div class="offer-item">8 chapitres détaillés</div>
+      <div class="offer-item">3 plannings J1 à J60</div>
+      <div class="offer-item">Toutes les checklists</div>
+      <div class="offer-item">CERFA 14880*03 inclus</div>
+      <div class="offer-item">Tutos ANTS pas à pas</div>
+      <div class="offer-item">Guide EAD complet</div>
+      <div class="offer-item">Budget détaillé par cas</div>
+      <div class="offer-item">Ordonnance médicale</div>
+    </div>
+    <div class="price-block">
+      <div class="price-old">Valeur réelle : 49 €</div>
+      <div class="price-new">17€</div>
+      <div class="price-note">Paiement unique · Téléchargement immédiat</div>
+    </div>
+    <a href="#" class="btn-offer">Obtenir mon guide maintenant →</a>
+    <div class="offer-guarantee">🔒 Paiement sécurisé · PDF téléchargeable instantanément</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <span class="section-tag reveal">Questions fréquentes</span>
+  <h2 class="section-title reveal">Tu te demandes peut-être...</h2>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Ce guide est-il à jour avec les procédures actuelles ?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">Oui. Le guide reflète les procédures ANTS en vigueur, les formulaires actuels (CERFA 14880*03) et les exigences médicales actuelles. Les checklists sont alignées sur ce que les médecins agréés et commissions médicales demandent aujourd'hui.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Je ne sais pas encore dans quelle démarche je suis. Le guide m'aide ?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">Absolument. Le guide commence par un tableau de bord complet qui t'aide à identifier ton profil en fonction de ta durée de suspension et de tes antécédents. Une fois identifié, tu suis uniquement les étapes qui te concernent.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Ma suspension est déjà en cours. Est-il trop tard pour utiliser ce guide ?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">Non, il n'est jamais trop tard. Le guide est applicable à n'importe quel stade de ta suspension. L'objectif est d'être prêt(e) le jour exact de la fin — donc même si tu commences au milieu de ta suspension, le planning reste pertinent.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Le guide couvre-t-il tous les départements de France ?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">Oui. Les procédures ANTS sont nationales. Seule la commission médicale change selon ton département — le guide t'explique comment trouver la tienne et quoi y apporter.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Que se passe-t-il si mon dossier est refusé par la commission médicale ?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">Le guide t'explique les conditions d'aptitude temporaire (renouvelée tous les 6 mois ou 1 an) et comment préparer ton dossier pour maximiser tes chances d'obtenir un avis favorable dès le premier passage.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">La Méthode Permis</div>
+  <div class="footer-note">© 2025 La Méthode Permis · Guide informatif, non officiel · Toutes les procédures citées sont publiques.</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
